@@ -134,9 +134,22 @@ fetch_files() {
   fi
 
   ok "从 GitHub 下载 argo/ 源码到 $INSTALL_DIR"
+  local f url attempt
   for f in $files; do
-    curl -fsSL "${REPO_RAW}/${f}" -o "$INSTALL_DIR/${f}.tmp"
-    mv "$INSTALL_DIR/${f}.tmp" "$INSTALL_DIR/${f}"
+    url="${REPO_RAW}/${f}"
+    for attempt in 1 2 3; do
+      if curl -fsSL --connect-timeout 15 --max-time 60 "$url" -o "$INSTALL_DIR/${f}.tmp"; then
+        mv "$INSTALL_DIR/${f}.tmp" "$INSTALL_DIR/${f}"
+        ok "已下载 $f"
+        break
+      fi
+      rm -f "$INSTALL_DIR/${f}.tmp"
+      if [ "$attempt" -lt 3 ]; then
+        warn "下载 $f 失败 (第 ${attempt}/3 次)，2 秒后重试..."
+        sleep 2
+      fi
+    done
+    [ -f "$INSTALL_DIR/$f" ] || die "下载 $f 失败 (已重试 3 次): $url"
   done
 }
 
