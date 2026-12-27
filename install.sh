@@ -4,12 +4,12 @@ set -euo pipefail
 # cfnew-node / argo 一键安装脚本（VLESS-WS Argo 隧道 + Hysteria2 直连双协议合体）
 # 兼容 systemd VPS 与无 systemd 容器/沙盒（Debian、Ubuntu、Alpine 等）
 # 用法：
-#   curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/cfnew-node/main/argo/install.sh | bash
+#   curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/argo/main/install.sh | bash
 # 也可通过环境变量自定义：
 #   u=<UUID> PORT=3000 ARGO_AUTH=<Token或JSON> ARGO_DOMAIN=<域名> HY2=1 HY2_PORT=25479 HY2_HOST=<IP或域名> bash install.sh
 
 INSTALL_DIR="${INSTALL_DIR:-/opt/cfnew-argo}"
-REPO_RAW="${REPO_RAW:-https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/cfnew-node/main/argo}"
+REPO_RAW="${REPO_RAW:-https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/argo/main}"
 WS_TGZ_URL="https://registry.npmjs.org/ws/-/ws-8.18.0.tgz"
 NODE_FALLBACK_VER="v22.14.0"
 

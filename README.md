@@ -16,7 +16,7 @@
 apt update
 apt install curl 
 
-curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/cfnew-node/main/argo/install.sh | bash
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/argo/main/install.sh | bash
 ```
 
 在 Altare 这类 Pterodactyl / Heliactyl 容器沙盒里，脚本会自动读取平台注入的 `SERVER_PORT` 和 `SERVER_IP` 给 Hysteria2 用，TCP 端口仍留给 SSH，UDP 端口跑 Hysteria2 互不冲突。普通 VPS 没传 `HY2_PORT` 时会自动选一个随机高位端口并持久化。
@@ -25,13 +25,13 @@ curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/cfnew
 
 ```bash
 # Argo 固定隧道 + Hysteria2
-curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/cfnew-node/main/argo/install.sh | ARGO_AUTH='你的Token或JSON' ARGO_DOMAIN='node.example.com' bash
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/argo/main/install.sh | ARGO_AUTH='你的Token或JSON' ARGO_DOMAIN='node.example.com' bash
 
 # 只跑 Argo，不启 Hysteria2（适合没公网 UDP 端口的纯 PaaS）
-curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/cfnew-node/main/argo/install.sh | HY2=no bash
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/argo/main/install.sh | HY2=no bash
 
 # 只跑 Hysteria2，不启 Argo
-curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/cfnew-node/main/argo/install.sh | ARGO=no HY2_PORT=25479 bash
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/ZSWnb279/argo/main/install.sh | ARGO=no HY2_PORT=25479 bash
 ```
 
 没有 `npm` 的精简系统会自动拉纯 JS 的 `ws` 包，不装整套编译工具链。装完后用 `cfnew-argo` 管理：
