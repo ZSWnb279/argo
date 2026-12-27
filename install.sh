@@ -456,7 +456,7 @@ main() {
   mgr="$(detect_pkg_mgr)"
   install_base_deps "$mgr"
   ensure_node "$mgr"
-  fetch_files
+  #fetch_files
   install_ws_dep
   load_existing_env
   write_env
